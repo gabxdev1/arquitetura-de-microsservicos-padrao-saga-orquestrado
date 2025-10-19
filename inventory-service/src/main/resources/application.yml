@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: inventory-service
+  config:
+    import: optional:classpath:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}?TimeZone=UTC
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKER}
+    topic:
+      inventory-success: inventory-success
+      inventory-fail: inventory-fail
+      orchestrator: orchestrator
+    consumer:
+      group-id: inventory-group
+      auto-offset-reset: latest
+server:
+  port: 8092
+

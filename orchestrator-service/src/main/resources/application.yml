@@ -1,0 +1,15 @@
+spring:
+  config:
+    import: optional:classpath:.env[.properties]
+  application:
+    name: orchestrator-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKER}
+    topic:
+      start-saga: start-saga
+      orchestrator: orchestrator
+      finish-success: finish-success
+      finish-fail: finish-fail
+    consumer:
+      group-id: orchestrator-group
+      auto-offset-reset: latest
